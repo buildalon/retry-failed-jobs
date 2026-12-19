@@ -1,6 +1,6 @@
 {
   "name": "retry-failed-jobs",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A GitHub Action to rerun the failed jobs of a finished workflow run when every failure is marked as retryable.",
   "author": "buildalon",
   "license": "MIT",
@@ -22,15 +22,15 @@
     "@actions/github": "^9.1.1"
   },
   "devDependencies": {
-    "@types/node": "^24.12.2",
+    "@types/node": "^24.19.5",
     "esbuild": "^0.28.2",
     "shx": "^0.4.0",
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   },
   "scripts": {
     "build": "npm run clean && npm run bundle",
     "bundle": "esbuild src/index.ts --bundle --platform=node --target=node24 --format=cjs --outfile=dist/index.js --sourcemap --log-level=warning",
-    "clean": "npm install && shx rm -rf dist/ out/ node_modules/ && npm ci",
+    "clean": "npm install && npm update && shx rm -rf dist/ out/ node_modules/ && npm ci",
     "typecheck": "tsc --noEmit"
   }
 }
